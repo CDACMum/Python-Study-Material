@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Python Tutorial - myPathshala</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+    <!-- ⭐ LOAD ALL TOPIC JS FILES ⭐ -->
+    <script src="js/variables.js"></script>
+    <script src="js/datatypes.js"></script>
+    <script src="js/strings.js"></script>
+    <script src="js/numbers.js"></script>
+    <script src="js/comments.js"></script>
+    <script src="js/casting.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/syntax.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="js/boolean.js"></script>
+    <script src="js/operators.js"></script>
+    <script src="js/lists.js"></script>
+    <script src="js/sets.js"></script>
+    <script src="js/dictionaries.js"></script>
+    <script src="js/arrays.js"></script>
+    <script src="js/ifelse.js"></script>
+    <script src="js/match.js"></script>
+    <script src="js/tuples.js"></script>
+    <script src="js/whiles.js"></script>
+    <script src="js/forLoops.js"></script>
+    <!-- Add more topic files as you create them -->
+
+    <style>
+        /* STEP-BY-STEP GUIDES */
+        .step-guide {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(236, 72, 153, 0.15));
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .step-guide h4 {
+            color: var(--primary);
+            margin: 0 0 20px 0;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-item {
+            background: var(--bg-dark);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid var(--success);
+            display: flex;
+            gap: 15px;
+            align-items: start;
+        }
+
+        .step-number {
+            background: var(--success);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h5 {
+            margin: 0 0 10px 0;
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+
+        .step-content p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        /* BEGINNER TIP BOXES - Stand out more! */
+        .beginner-tip {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .beginner-tip-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .beginner-tip-icon {
+            font-size: 32px;
+        }
+
+        .beginner-tip-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--success);
+            margin: 0;
+        }
+
+        /* TRY IT YOURSELF BOXES */
+        .try-it-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(239, 68, 68, 0.15));
+            border: 3px dashed var(--warning);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .try-it-box h4 {
+            color: var(--warning);
+            font-size: 22px;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* SOLUTION BUTTON - Bigger and clearer */
+        .solution-button {
+            background: linear-gradient(135deg, var(--success), #059669);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .solution-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .solution-button.active {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        /* SOLUTION CONTENT - Larger and clearer */
+        .solution-content {
+            display: none;
+            background: var(--bg-dark);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 2px solid var(--success);
+            animation: slideDown 0.4s ease;
+        }
+
+        .solution-content.show {
+            display: block;
+        }
+
+        .solution-content h5 {
+            color: var(--success);
+            font-size: 20px;
+            margin: 0 0 15px 0;
+        }
+
+        .solution-content pre {
+            background: #000;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        /* VISUAL ARROWS AND POINTERS */
+        .pointer-arrow {
+            color: var(--warning);
+            font-size: 24px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --info: #3b82f6;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-light: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #loading h1 {
+            color: white;
+            font-size: 56px;
+            animation: pulse 2s infinite;
+            margin-bottom: 20px;
+        }
+
+        #loading p {
+            color: white;
+            font-size: 20px;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Main Layout */
+        #app {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* Logo/Header */
+        .logo {
+            padding: 30px 24px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: white;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .logo p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            padding: 20px 24px;
+            background: var(--bg-dark);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .progress-section h3 {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-container {
+            background: var(--bg-light);
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.5s;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Navigation Sections */
+        .nav-section {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-section-title {
+            padding: 12px 24px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-item {
+            padding: 12px 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-left-color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: rgba(99, 102, 241, 0.2);
+            border-left-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .nav-item.completed::after {
+            content: '✓';
+            position: absolute;
+            right: 20px;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .nav-item-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .nav-item-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header Bar */
+        .content-header {
+            padding: 30px 40px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .breadcrumb span {
+            cursor: pointer;
+        }
+
+        .breadcrumb span:hover {
+            color: var(--primary);
+        }
+
+        .content-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #818cf8, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content-header p {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* Content Body */
+        .content-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .content-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content-body::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Section Card */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-card h3 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-card h4 {
+            font-size: 22px;
+            color: var(--text-primary);
+            margin: 28px 0 16px 0;
+        }
+
+        .section-card h5 {
+            font-size: 18px;
+            color: var(--secondary);
+            margin: 20px 0 12px 0;
+        }
+
+        .section-card p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .section-card ul,
+        .section-card ol {
+            margin: 16px 0 16px 30px;
+            color: var(--text-secondary);
+        }
+
+        .section-card li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .section-card strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .section-card code {
+            background: var(--bg-dark);
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        /* CRITICAL: Whitespace preservation for content */
+        .section-card .section-intro,
+        .section-card .story-box,
+        .section-card .info-box,
+        .section-card .deep-dive-box,
+        .section-card .tip-box,
+        .section-card .warning-box,
+        .section-card .visual-diagram,
+        .section-card .sub-section,
+        .section-card .explanation-box {
+            white-space: pre-wrap;
+            /* THIS IS THE KEY! */
+            line-height: 1.8;
+        }
+
+        /* Visual diagrams need monospace font */
+        .section-card .visual-diagram {
+            background: rgba(99, 102, 241, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            white-space: pre;
+            /* Strict whitespace for ASCII art */
+        }
+
+        .section-card .visual-diagram pre {
+            background: transparent;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        /* Code blocks inside content */
+        .section-card pre {
+            background: #000;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .section-card pre code {
+            background: transparent;
+            border: none;
+            padding: 0;
+            color: #00ff00;
+            /* Matrix green for code */
+        }
+
+        /* Sub-sections */
+        .section-card .sub-section {
+            margin: 20px 0;
+            padding-left: 20px;
+            border-left: 3px solid var(--border);
+        }
+
+        .section-card .sub-section h4,
+        .section-card .sub-section h5 {
+            white-space: normal;
+            /* Headers wrap normally */
+            margin: 15px 0 10px 0;
+        }
+
+        /* Lists inside boxes */
+        .section-card ul,
+        .section-card ol {
+            white-space: normal;
+            /* Lists wrap normally */
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        .section-card li {
+            margin-bottom: 10px;
+            white-space: normal;
+        }
+
+        /* Paragraphs */
+        .section-card p {
+            white-space: normal;
+            /* Paragraphs wrap normally */
+        }
+
+        /* Explanation boxes */
+        .section-card .explanation-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--success);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        /* Info Boxes */
+        .info-box,
+        .tip-box,
+        .warning-box,
+        .important-box,
+        .question-box {
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+            border-left: 4px solid;
+            display: flex;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left-color: var(--info);
+        }
+
+        .tip-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left-color: var(--success);
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-left-color: var(--warning);
+        }
+
+        .important-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left-color: var(--error);
+        }
+
+        .question-box {
+            background: rgba(236, 72, 153, 0.1);
+            border-left-color: var(--secondary);
+        }
+
+        .box-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .box-content h4 {
+            margin: 0 0 12px 0;
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+
+        .box-content p {
+            margin: 0 0 10px 0;
+            color: var(--text-primary);
+        }
+
+        /* Visual Container */
+        .visual-container {
+            background: rgba(99, 102, 241, 0.05);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .visual-container h4 {
+            margin: 0 0 24px 0;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        /* Code Playground */
+        .code-playground {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 24px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .playground-header {
+            background: var(--bg-card);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .playground-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .playground-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins';
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-primary);
+        }
+
+        /* AUTO EXPANDING TEXTAREA */
+        .code-editor textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #e2e8f0;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            padding: 20px;
+            resize: none;
+            overflow: hidden;
+            min-height: 150px;
+        }
+
+        .console-output {
+            background: #000;
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 80px;
+            max-height: 400px;
+            overflow-y: auto;
+            border-top: 1px solid var(--border);
+            color: #00ff00;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border);
+        }
+
+        .nav-btn {
+            padding: 14px 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn-icon {
+            font-size: 18px;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .content-header {
+                padding: 80px 20px 30px 20px;
+            }
+
+            .content-header h2 {
+                font-size: 28px;
+            }
+
+            .content-body {
+                padding: 20px;
+            }
+
+            .section-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading">
+        <h1>🐍 myPathshala</h1>
+        <p>Loading Complete Python Tutorial...</p>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="menu-toggle" onclick="toggleSidebar()">
+        ☰
+    </div>
+
+    <!-- Main App -->
+    <div id="app" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo" onclick="loadTopic('home')">
+                <h1>🐍 myPathshala</h1>
+                <p>Complete Python Tutorial</p>
+            </div>
+
+            <div class="progress-section">
+                <h3>Your Progress</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="completed-count">0</span> of <span id="total-count">50</span> lessons completed
+                </div>
+            </div>
+
+            <!-- ⭐ ADD THIS NEW SECTION ⭐ -->
+            <div style="padding: 15px 24px; border-bottom: 1px solid var(--border);">
+                <button onclick="resetProgress()"
+                    style="width: 100%; padding: 12px; background: #ef4444; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-family: 'Poppins'; font-size: 14px; transition: all 0.3s;">
+                    🔄 Reset Progress
+                </button>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">🎯 GETTING STARTED</div>
+                <div class="nav-item" data-topic="home">
+                    <div class="nav-item-icon">🏠</div>
+                    <div class="nav-item-text">Home</div>
+                </div>
+                <div class="nav-item" data-topic="intro">
+                    <div class="nav-item-icon">📚</div>
+                    <div class="nav-item-text">Python Introduction</div>
+                </div>
+                <div class="nav-item" data-topic="syntax">
+                    <div class="nav-item-icon">📝</div>
+                    <div class="nav-item-text">Python Syntax</div>
+                </div>
+                <div class="nav-item" data-topic="comments">
+                    <div class="nav-item-icon">💬</div>
+                    <div class="nav-item-text">Python Comments</div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">🔤 FUNDAMENTALS</div>
+                <div class="nav-item" data-topic="variables">
+                    <div class="nav-item-icon">📦</div>
+                    <div class="nav-item-text">Variables</div>
+                </div>
+                <div class="nav-item" data-topic="datatypes">
+                    <div class="nav-item-icon">🏷️</div>
+                    <div class="nav-item-text">Data Types</div>
+                </div>
+                <div class="nav-item" data-topic="casting">
+                    <div class="nav-item-icon">🔄</div>
+                    <div class="nav-item-text">Casting</div>
+                </div>
+                <div class="nav-item" data-topic="strings">
+                    <div class="nav-item-icon">📝</div>
+                    <div class="nav-item-text">Strings</div>
+                </div>
+                <div class="nav-item" data-topic="booleans">
+                    <div class="nav-item-icon">✅</div>
+                    <div class="nav-item-text">Booleans</div>
+                </div>
+                <div class="nav-item" data-topic="operators">
+                    <div class="nav-item-icon">➕</div>
+                    <div class="nav-item-text">Operators</div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">📊 DATA STRUCTURES</div>
+                <div class="nav-item" data-topic="lists">
+                    <div class="nav-item-icon">📋</div>
+                    <div class="nav-item-text">Lists</div>
+                </div>
+                <div class="nav-item" data-topic="tuples">
+                    <div class="nav-item-icon">📌</div>
+                    <div class="nav-item-text">Tuples</div>
+                </div>
+                <div class="nav-item" data-topic="sets">
+                    <div class="nav-item-icon">🎯</div>
+                    <div class="nav-item-text">Sets</div>
+                </div>
+                <div class="nav-item" data-topic="dictionaries">
+                    <div class="nav-item-icon">📖</div>
+                    <div class="nav-item-text">Dictionaries</div>
+                </div>
+                <div class="nav-item" data-topic="arrays">
+                    <div class="nav-item-icon">🗂️</div>
+                    <div class="nav-item-text">Arrays</div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">🔀 CONTROL FLOW</div>
+                <div class="nav-item" data-topic="ifelse">
+                    <div class="nav-item-icon">🔀</div>
+                    <div class="nav-item-text">If...Else</div>
+                </div>
+                <div class="nav-item" data-topic="match">
+                    <div class="nav-item-icon">🎯</div>
+                    <div class="nav-item-text">Match Statement</div>
+                </div>
+                <div class="nav-item" data-topic="whiles">
+                    <div class="nav-item-icon">🔁</div>
+                    <div class="nav-item-text">While Loops</div>
+                </div>
+                <div class="nav-item" data-topic="forLoops">
+                    <div class="nav-item-icon">🔂</div>
+                    <div class="nav-item-text">For Loops</div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">⚙️ FUNCTIONS</div>
+                <div class="nav-item" data-topic="functions">
+                    <div class="nav-item-icon">🔧</div>
+                    <div class="nav-item-text">Functions</div>
+                </div>
+                <div class="nav-item" data-topic="lambda">
+                    <div class="nav-item-icon">λ</div>
+                    <div class="nav-item-text">Lambda Functions</div>
+                </div>
+                <div class="nav-item" data-topic="recursion">
+                    <div class="nav-item-icon">♾️</div>
+                    <div class="nav-item-text">Recursion</div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">📚 ADVANCED</div>
+                <div class="nav-item" data-topic="comprehension">
+                    <div class="nav-item-icon">⚡</div>
+                    <div class="nav-item-text">List Comprehension</div>
+                </div>
+                <div class="nav-item" data-topic="iterators">
+                    <div class="nav-item-icon">🔄</div>
+                    <div class="nav-item-text">Iterators</div>
+                </div>
+                <div class="nav-item" data-topic="modules">
+                    <div class="nav-item-icon">📦</div>
+                    <div class="nav-item-text">Modules</div>
+                </div>
+                <div class="nav-item" data-topic="exceptions">
+                    <div class="nav-item-icon">⚠️</div>
+                    <div class="nav-item-text">Try...Except</div>
+                </div>
+                <div class="nav-item" data-topic="input">
+                    <div class="nav-item-icon">⌨️</div>
+                    <div class="nav-item-text">User Input</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <div class="content-header">
+                <div class="breadcrumb">
+                    <span onclick="loadTopic('home')">Home</span>
+                    <span>›</span>
+                    <span id="breadcrumb-section">Getting Started</span>
+                    <span>›</span>
+                    <span id="breadcrumb-topic">Welcome</span>
+                </div>
+                <h2 id="topic-title">Welcome to Python!</h2>
+                <p id="topic-subtitle">Start your programming journey today</p>
+            </div>
+
+            <div class="content-body" id="content-body">
+                <!-- Content loads here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // ⭐⭐⭐ GENERIC TOPIC LOADER - Works for ALL Topics! ⭐⭐⭐
+        function loadTopicContent(topicData) {
+            if (!topicData) {
+                console.error('❌ Topic data not provided!');
+                return null;
+            }
+
+            let contentHTML = '';
+            let examples = [];
+
+            // Process all sections
+            topicData.sections.forEach(section => {
+                contentHTML += `<div class="section-card">${section.content}`;
+
+                // Add interactive example if present
+                if (section.interactiveExample) {
+                    const exampleId = `example-${section.id}`;
+                    contentHTML += `
+                        <div class="try-it-box">
+                            <h4>✨ Try It Yourself! <span class="pointer-arrow">👇</span></h4>
+                            <p>${section.interactiveExample.explanation}</p>
+                            <div id="${exampleId}"></div>
+                        </div>
+                    `;
+
+                    examples.push({
+                        id: exampleId,
+                        code: section.interactiveExample.code,
+                        title: section.title
+                    });
+                }
+
+                contentHTML += `</div>`;
+            });
+
+            // Add practice exercises
+            if (topicData.practiceExercises && topicData.practiceExercises.length > 0) {
+                contentHTML += `
+                    <div class="section-card">
+                        <h3>🎯 Practice Exercises</h3>
+                        <p style="font-size: 16px; color: var(--text-secondary); margin-bottom: 20px;">
+                            <strong>Test your knowledge with these hands-on exercises!</strong>
+                        </p>
+                `;
+
+                topicData.practiceExercises.forEach(exercise => {
+                    const difficultyColors = {
+                        'Easy': '#10b981',
+                        'Medium': '#f59e0b',
+                        'Hard': '#ef4444'
+                    };
+                    const color = difficultyColors[exercise.difficulty] || '#6366f1';
+
+                    contentHTML += `
+                        <div class="step-guide" style="margin-top: 30px; border-left-color: ${color};">
+                            <h4 style="color: ${color}; display: flex; align-items: center; gap: 10px;">
+                                <span style="background: ${color}; color: white; padding: 5px 15px; border-radius: 8px; font-size: 14px;">
+                                    ${exercise.difficulty}
+                                </span>
+                                <span>${exercise.title}</span>
+                            </h4>
+                            <p style="font-size: 16px; margin: 15px 0;"><strong>${exercise.description}</strong></p>
+                            ${exercise.instructions}
+                            
+                            <div id="exercise-${exercise.id}" style="margin: 20px 0;"></div>
+                            
+                            <button class="solution-button" onclick="toggleSolution('${exercise.id}')">
+                                <span>💡</span>
+                                <span>Show Solution</span>
+                            </button>
+                            
+                            <div class="solution-content" id="solution-${exercise.id}">
+                                <h5 style="color: ${color}; font-size: 20px; margin-bottom: 15px;">✅ Solution:</h5>
+                                <pre style="background: #000; color: #00ff00; padding: 20px; border-radius: 8px; font-size: 14px; line-height: 1.6; overflow-x: auto; font-family: 'Fira Code', monospace;">${exercise.solution.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+                                <div style="background: #e8f5e9; border-left: 4px solid ${color}; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                    <p style="margin: 0; color: #1b5e20; font-size: 15px;">
+                                        <strong style="color: ${color};">💡 Explanation:</strong> ${exercise.explanation}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    examples.push({
+                        id: `exercise-${exercise.id}`,
+                        code: exercise.starterCode,
+                        title: exercise.title
+                    });
+                });
+
+                contentHTML += `</div>`;
+            }
+
+            // Add summary section
+            if (topicData.summary) {
+                contentHTML += `
+                    <div class="section-card">
+                        ${topicData.summary}
+                    </div>
+                `;
+            }
+
+            return {
+                title: topicData.title,
+                subtitle: topicData.description,
+                breadcrumb: topicData.breadcrumb || ["Topic", topicData.title],
+                content: contentHTML,
+                examples: examples
+            };
+        }
+
+        // ⭐⭐⭐ TOGGLE SOLUTION FUNCTION ⭐⭐⭐
+        function toggleSolution(exerciseId) {
+            const button = event.target.closest('.solution-button');
+            const solution = document.getElementById('solution-' + exerciseId);
+
+            if (solution) {
+                solution.classList.toggle('show');
+
+                if (solution.classList.contains('show')) {
+                    button.innerHTML = '<span>✓</span><span>Hide Solution</span>';
+                    button.classList.add('active');
+                    setTimeout(() => {
+                        solution.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 100);
+                } else {
+                    button.innerHTML = '<span>💡</span><span>Show Solution</span>';
+                    button.classList.remove('active');
+                }
+            }
+        }
+
+        // Skulpt Configuration
+        function outf(text) {
+            const output = document.querySelector('.active-playground .console-output');
+            if (output) output.textContent += text;
+        }
+
+        function builtinRead(x) {
+            if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined)
+                throw "File not found: '" + x + "'";
+            return Sk.builtinFiles["files"][x];
+        }
+
+        // Run Python Code
+        async function runPython(code, output) {
+            output.textContent = '';
+            output.style.color = '#00ff00';
+            Sk.configure({ output: outf, read: builtinRead, __future__: Sk.python3 });
+
+            try {
+                await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true));
+                if (!output.textContent) output.textContent = '✅ Code executed successfully!';
+            } catch (err) {
+                output.style.color = '#ef4444';
+                output.textContent = '❌ Error: ' + err;
+            }
+        }
+
+        // Create Auto-Expanding Code Playground
+        function createPlayground(code, title) {
+            const div = document.createElement('div');
+            div.className = 'code-playground';
+
+            div.innerHTML = `
+                <div class="playground-header">
+                    <div class="playground-title">
+                        <span>💻</span>
+                        <span>${title}</span>
+                    </div>
+                    <div class="playground-actions">
+                        <button class="btn btn-secondary clear-btn">
+                            <span>🗑️</span>
+                            <span>Clear</span>
+                        </button>
+                        <button class="btn btn-primary run-btn">
+                            <span>▶</span>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="code-editor">
+                    <textarea spellcheck="false">${code}</textarea>
+                </div>
+                <div class="console-output">Click "Run Code" to execute...</div>
+            `;
+
+            const textarea = div.querySelector('textarea');
+            const output = div.querySelector('.console-output');
+            const runBtn = div.querySelector('.run-btn');
+            const clearBtn = div.querySelector('.clear-btn');
+
+            // Auto-expand textarea
+            function adjustHeight() {
+                textarea.style.height = 'auto';
+                textarea.style.height = Math.max(150, textarea.scrollHeight) + 'px';
+            }
+
+            textarea.addEventListener('input', adjustHeight);
+            adjustHeight();
+
+            runBtn.onclick = async function () {
+                this.disabled = true;
+                this.innerHTML = '<span>⏳</span><span>Running...</span>';
+                div.classList.add('active-playground');
+
+                await runPython(textarea.value, output);
+
+                this.disabled = false;
+                this.innerHTML = '<span>▶</span><span>Run Code</span>';
+                div.classList.remove('active-playground');
+            };
+
+            clearBtn.onclick = function () {
+                output.textContent = 'Output cleared!';
+                output.style.color = '#00ff00';
+            };
+
+            return div;
+        }
+
+        // ALL TOPIC CONTENT (Home, Intro, Syntax, Comments stay in HTML)
+        const allTopics = {
+
+            intro: {
+                title: "Python Introduction",
+                subtitle: "What is Python and why learn it?",
+                breadcrumb: ["Getting Started", "Introduction"],
+                content: `
+                    <div class="section-card">
+                        <h3>🐍 What is Python?</h3>
+                        <p>Python is a powerful, easy-to-learn programming language!</p>
+                    </div>
+                `
+            },
+
+            syntax: {
+                title: "Python Syntax",
+                subtitle: "Learn the rules of Python code",
+                breadcrumb: ["Getting Started", "Syntax"],
+                content: `
+                    <div class="section-card">
+                        <h3>📝 Python Syntax</h3>
+                        <p>Learn the grammar of Python code!</p>
+                    </div>
+                `
+            },
+
+
+            // These will be loaded from JS files
+            strings: null,
+            numbers: null,
+            comments: null,
+            variables: null,
+            datatypes: null,
+            casting: null,
+            home: null,
+            booleans: null,
+            operators: null,
+            lits: null,
+            sets: null,
+            dictionaries: null,
+            arrays: null,
+            ifelse: null,
+            match: null,
+            tuples: null,
+            whiles: null,
+            forLoops: null
+        };
+
+        // State Management
+        let currentTopic = 'home';
+        let completedTopics = new Set(JSON.parse(localStorage.getItem('completedTopics') || '[]'));
+        const topicOrder = ['home', 'intro', 'syntax', 'comments', 'whiles', 'forLoops', 'variables', 'tuples', 'datatypes', 'sets', 'dictionaries', 'operators', 'casting', 'numbers', 'strings', 'booleans', 'lists', 'arrays', 'ifelse', 'match'];
+
+        // Load Topic Function
+        function loadTopic(topicId) {
+            const topic = allTopics[topicId];
+            if (!topic) {
+                document.getElementById('content-body').innerHTML = `
+                    <div class="section-card">
+                        <h3>🚧 Coming Soon!</h3>
+                        <p>This topic is being prepared!</p>
+                    </div>
+                `;
+                updateNavigation(topicId);
+                return;
+            }
+
+            currentTopic = topicId;
+
+            // Update header
+            document.getElementById('topic-title').textContent = topic.title;
+            document.getElementById('topic-subtitle').textContent = topic.subtitle;
+            document.getElementById('breadcrumb-section').textContent = topic.breadcrumb[0];
+            document.getElementById('breadcrumb-topic').textContent = topic.breadcrumb[1];
+
+            // Load content
+            const contentBody = document.getElementById('content-body');
+            contentBody.innerHTML = topic.content;
+
+            // Add code playgrounds
+            if (topic.examples) {
+                topic.examples.forEach(example => {
+                    const container = document.getElementById(example.id);
+                    if (container) {
+                        container.appendChild(createPlayground(example.code, example.title));
+                    }
+                });
+            }
+
+            // Add navigation buttons
+            addNavigationButtons();
+            updateNavigation(topicId);
+            contentBody.scrollTop = 0;
+            window.scrollTo(0, 0);
+
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        }
+
+        // Add Navigation Buttons
+        function addNavigationButtons() {
+            const contentBody = document.getElementById('content-body');
+            const navButtons = document.createElement('div');
+            navButtons.className = 'nav-buttons';
+
+            const currentIndex = topicOrder.indexOf(currentTopic);
+            const prevTopic = currentIndex > 0 ? topicOrder[currentIndex - 1] : null;
+            const nextTopic = currentIndex < topicOrder.length - 1 ? topicOrder[currentIndex + 1] : null;
+
+            if (prevTopic) {
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'nav-btn';
+                prevBtn.innerHTML = '<span class="nav-btn-icon">←</span><span>Previous</span>';
+                prevBtn.onclick = () => loadTopic(prevTopic);
+                navButtons.appendChild(prevBtn);
+            } else {
+                navButtons.appendChild(document.createElement('div'));
+            }
+
+            const homeBtn = document.createElement('button');
+            homeBtn.className = 'nav-btn';
+            homeBtn.innerHTML = '<span class="nav-btn-icon">🏠</span><span>Home</span>';
+            homeBtn.onclick = () => loadTopic('home');
+            navButtons.appendChild(homeBtn);
+
+            if (nextTopic) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'nav-btn';
+                nextBtn.innerHTML = '<span>Next</span><span class="nav-btn-icon">→</span>';
+                nextBtn.onclick = () => {
+                    completedTopics.add(currentTopic);
+                    localStorage.setItem('completedTopics', JSON.stringify([...completedTopics]));
+                    updateProgress();
+                    loadTopic(nextTopic);
+                };
+                navButtons.appendChild(nextBtn);
+            } else {
+                navButtons.appendChild(document.createElement('div'));
+            }
+
+            contentBody.appendChild(navButtons);
+        }
+
+        // Update Navigation
+        function updateNavigation(topicId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.topic === topicId) {
+                    item.classList.add('active');
+                }
+                if (completedTopics.has(item.dataset.topic)) {
+                    item.classList.add('completed');
+                }
+            });
+        }
+
+        // Update Progress
+        function updateProgress() {
+            const total = topicOrder.length;
+            const completed = completedTopics.size;
+            const percentage = (completed / total) * 100;
+
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('completed-count').textContent = completed;
+            document.getElementById('total-count').textContent = total;
+        }
+
+        // Toggle Sidebar (Mobile)
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add this function with your other functions
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress?')) {
+                localStorage.removeItem('completedTopics');
+                completedTopics.clear();
+                updateProgress();
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('completed');
+                });
+                alert('✅ Progress reset!');
+            }
+        }
+
+        // Back to Top Button Show/Hide
+        window.addEventListener('scroll', () => {
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Initialize
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('app').style.display = 'flex';
+
+                // ⭐ LOAD ALL TOPIC CONTENT FROM JS FILES
+                console.log('📚 Loading topic content...');
+
+                if (typeof variables !== 'undefined') {
+                    allTopics.variables = loadTopicContent(variables);
+                    console.log('✅ Variables loaded!');
+                }
+
+                if (typeof strings !== 'undefined') {
+                    allTopics.strings = loadTopicContent(strings);
+                    console.log('✅ Strings loaded!');
+                }
+
+                if (typeof numbers !== 'undefined') {
+                    allTopics.numbers = loadTopicContent(numbers);
+                    console.log('✅ Numbers loaded!');
+                }
+
+                if (typeof comments !== 'undefined') {
+                    allTopics.comments = loadTopicContent(comments);
+                    console.log('✅ Comments loaded!');
+                }
+
+                if (typeof datatypes !== 'undefined') {
+                    allTopics.datatypes = loadTopicContent(datatypes);
+                    console.log('✅ Data Types loaded!');
+                }
+
+                if (typeof casting !== 'undefined') {
+                    allTopics.casting = loadTopicContent(casting);
+                    console.log('✅ Casting loaded!');
+                }
+
+                if (typeof home !== 'undefined') {
+                    allTopics.home = loadTopicContent(home);
+                    console.log('✅ Home loaded!');
+                }
+
+                if (typeof syntax !== 'undefined') {
+                    allTopics.syntax = loadTopicContent(syntax);
+                    console.log('✅ Syntax loaded!');
+                }
+                if (typeof intro !== 'undefined') {
+                    allTopics.intro = loadTopicContent(intro);
+                    console.log('✅ Intro loaded!');
+                }
+                if (typeof booleans !== 'undefined') {
+                    allTopics.booleans = loadTopicContent(booleans);
+                    console.log('✅ Booleans loaded!');
+                }
+                if (typeof operators !== 'undefined') {
+                    allTopics.operators = loadTopicContent(operators);
+                    console.log('✅ Operators loaded!');
+                }
+                if (typeof lists !== 'undefined') {
+                    allTopics.lists = loadTopicContent(lists);
+                    console.log('✅ Lists loaded!');
+                }
+                if (typeof sets !== 'undefined') {
+                    allTopics.sets = loadTopicContent(sets);
+                    console.log('✅ Sets loaded!');
+                }
+                if (typeof dictionaries !== 'undefined') {
+                    allTopics.dictionaries = loadTopicContent(dictionaries);
+                    console.log('✅ Dictionaries loaded!');
+                }
+                if (typeof arrays !== 'undefined') {
+                    allTopics.arrays = loadTopicContent(arrays);
+                    console.log('✅ Arrays loaded!');
+                }
+                if (typeof ifelse !== 'undefined') {
+                    allTopics.ifelse = loadTopicContent(ifelse);
+                    console.log('✅ if-else loaded!');
+                }
+                if (typeof match !== 'undefined') {
+                    allTopics.match = loadTopicContent(match);
+                    console.log('✅ Match loaded!');
+                }
+                if (typeof tuples !== 'undefined') {
+                    allTopics.tuples = loadTopicContent(tuples);
+                    console.log('✅ Tuples loaded!');
+                }
+                if (typeof whiles !== 'undefined') {
+                    allTopics.whiles = loadTopicContent(whiles);
+                    console.log('✅ Whiles loaded!');
+                }
+                if (typeof forLoops !== 'undefined') {
+                    allTopics.forLoops = loadTopicContent(forLoops);
+                    console.log('✅ For Loops loaded!');
+                }
+                console.log('🎉 All topics loaded successfully!');
+
+                loadTopic('home');
+                updateProgress();
+            }, 1000);
+
+            // Setup navigation clicks
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function () {
+                    loadTopic(this.dataset.topic);
+                });
+            });
+
+
+        };
+    </script>
+</body>
+
+</html>
